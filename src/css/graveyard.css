@@ -1,1 +1,664 @@
-/* placeholder */
+/*
+ * graveyard.css — spooky styling for the Crypto Graveyard.
+ *
+ * Scene styling (part of T10): dark foggy background (CSS gradients +
+ * layered SVG fog/mist via background/::before/::after), moon with glow,
+ * and fog drift animation (respecting prefers-reduced-motion).
+ * Tombstone texture, responsive grid, and badges are styled separately.
+ */
+
+/*
+ * Scene: dark foggy sky + layered SVG fog/mist + moon + fog drift.
+ * Scoped intentionally: no layout/grid, tombstone, or badge rules here.
+ */
+
+/* --- Dark night sky (base gradients) ---------------------------------- */
+
+body {
+  background-color: #0b0f14;
+  background-image:
+    radial-gradient(
+      ellipse 90% 55% at 72% -8%,
+      rgba(120, 144, 176, 0.20) 0%,
+      rgba(120, 144, 176, 0.08) 35%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 70% 40% at 15% 8%,
+      rgba(66, 88, 110, 0.14) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      #101720 0%,
+      #0d131b 38%,
+      #0a0e14 70%,
+      #070a0e 100%
+    );
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* --- Moon -------------------------------------------------------------- */
+
+.header-art {
+  position: relative;
+  display: inline-block;
+}
+
+/* Moon halo: soft glow behind the SVG moon. */
+.header-art::before {
+  content: "";
+  position: absolute;
+  inset: -55%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 241, 222, 0.22) 0%,
+    rgba(244, 241, 222, 0.10) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: moon-glow 9s ease-in-out infinite;
+}
+
+/* The moon SVG (crescent) — pale, luminous. */
+.moon {
+  color: #f4f1de;
+  filter: drop-shadow(0 0 10px rgba(244, 241, 222, 0.45))
+    drop-shadow(0 0 26px rgba(244, 241, 222, 0.18));
+  position: relative;
+}
+
+@keyframes moon-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --- Graveyard scene: layered SVG fog/mist ----------------------------- */
+
+.graveyard {
+  position: relative;
+  isolation: isolate; /* keep fog layers behind scene content */
+  overflow: clip;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* Two drifting fog layers (light haze up high, heavy mist down low). */
+.graveyard::before,
+.graveyard::after {
+  content: "";
+  position: absolute;
+  inset: -20% -50%;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 900px 340px;
+  z-index: -1;
+}
+
+/* Light, fast haze: row of blurred white ellipses. */
+.graveyard::before {
+  top: -14%;
+  height: 55%;
+  opacity: 0.30;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='340'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='24'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%23c9d4e0'%3E%3Cellipse cx='120' cy='180' rx='150' ry='70'/%3E%3Cellipse cx='380' cy='150' rx='170' ry='60'/%3E%3Cellipse cx='660' cy='185' rx='160' ry='75'/%3E%3Cellipse cx='830' cy='160' rx='120' ry='55'/%3E%3C/g%3E%3C/svg%3E");
+  animation: fog-drift-a 70s linear infinite;
+}
+
+/* Heavy, slow ground mist: darker, thicker puffs. */
+.graveyard::after {
+  bottom: -16%;
+  top: auto;
+  height: 60%;
+  opacity: 0.45;
+  background-size: 1000px 300px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='300'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='30'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%238a99ab' opacity='0.7'%3E%3Cellipse cx='100' cy='200' rx='190' ry='65'/%3E%3Cellipse cx='420' cy='230' rx='220' ry='75'/%3E%3Cellipse cx='760' cy='210' rx='200' ry='60'/%3E%3Cellipse cx='960' cy='235' rx='150' ry='55'/%3E%3C/g%3E%3C/svg%3E");
+  animation: fog-drift-b 110s linear infinite reverse;
+}
+
+@keyframes fog-drift-a {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 900px 0;
+  }
+}
+
+@keyframes fog-drift-b {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 1000px 100%;
+  }
+}
+
+/* --- Reduced motion: freeze fog and moon glow -------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .graveyard::before,
+  .graveyard::after {
+    animation: none;
+  }
+
+  .header-art::before {
+    animation: none;
+    opacity: 0.85; /* static glow instead of pulsing */
+  }
+}
+
+/*
+ * T10 (remainder): tombstone stone texture, responsive grid, legible
+ * text, and badges. Web-safe font stack only — no external fonts/CDN.
+ * Contrast choices are checked against the dark scene (#0b0f14 body):
+ * all text below meets or exceeds WCAG AA (4.5:1 body, 3:1 large text).
+ */
+
+/* --- Base typography ---------------------------------------------------- */
+
+:root {
+  --ink: #e9e6dc; /* moonlit bone-white, 14.6:1 on #0b0f14 */
+  --ink-soft: #c7cdd8; /* cool gray, ~9.5:1 */
+  --ink-dim: #a7b0bf; /* ~6.9:1, still AA for body text */
+  --moss: #9fd8ae; /* accent, ~11:1 */
+  --blood: #f2a6a6; /* ~4.9:1 on stone, AA at tombstone size */
+  --stone: #6f7a86;
+  --font-head: "Georgia", "Times New Roman", Times, serif;
+  --font-body: "Trebuchet MS", "Segoe UI", Verdana, Geneva, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* --- Header -------------------------------------------------------------- */
+
+.site-header {
+  text-align: center;
+  padding: 1.75rem 1rem 0.75rem;
+}
+
+.site-header h1 {
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin: 0.4rem 0 0.2rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.tagline {
+  color: var(--ink-dim);
+  font-style: italic;
+  margin: 0;
+}
+
+/* --- Stats bar ----------------------------------------------------------- */
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  max-width: 1100px;
+  margin: 0 auto 1rem;
+  padding: 0 1rem;
+}
+
+.stat {
+  background: rgba(16, 22, 30, 0.82);
+  border: 1px solid #2a3542;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+.stat-value {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+
+/* --- Controls bar -------------------------------------------------------- */
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1rem;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 130px;
+}
+
+.control-search {
+  flex: 1 1 220px;
+  max-width: 340px;
+}
+
+.control-bury {
+  flex: 1 1 240px;
+  max-width: 380px;
+}
+
+.control-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+.control select,
+.control input {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #10151c;
+  background: var(--ink-soft);
+  border: 1px solid #3a4655;
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+}
+
+.control select:focus,
+.control input:focus {
+  outline: 2px solid var(--moss);
+  outline-offset: 1px;
+}
+
+.control button {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #0b0f14;
+  background: var(--moss);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  margin-top: 0.35rem;
+}
+
+.control button:hover {
+  background: #c2f0cd;
+}
+
+.bury-status {
+  font-size: 0.85rem;
+  color: var(--blood);
+  margin: 0.25rem 0 0;
+}
+
+/* --- Responsive grid ----------------------------------------------------- */
+
+.graveyard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+}
+
+@media (max-width: 480px) {
+  .graveyard-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--ink-dim);
+  font-style: italic;
+  padding: 3rem 1rem;
+}
+
+/* --- Tombstone: stone texture + hover lift ------------------------------- */
+
+.tombstone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1rem 0.9rem;
+  border-radius: 12px 12px 4px 4px; /* rounded head, flat base */
+  color: var(--ink);
+  font-family: var(--font-body);
+  cursor: pointer;
+
+  /* Weathered granite: layered speckle gradients over a cool slate base. */
+  background-color: #3d4752;
+  background-image:
+    radial-gradient(
+      circle at 22% 14%,
+      rgba(255, 255, 255, 0.10) 0%,
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 78% 30%,
+      rgba(255, 255, 255, 0.05) 0%,
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 40% 82%,
+      rgba(0, 0, 0, 0.28) 0%,
+      transparent 40%
+    ),
+    linear-gradient(168deg, #4b5663 0%, #3f4954 42%, #333c46 100%);
+
+  border: 1px solid #59646f;
+  border-bottom: 4px solid #232b33; /* earth line where stone meets ground */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.35),
+    0 6px 14px rgba(0, 0, 0, 0.5);
+
+  /* Card opens the detail panel on click/keyboard (render.js). */
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+
+.tombstone:hover,
+.tombstone:focus-visible {
+  transform: translateY(-6px); /* the stone rises from the soil */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.30),
+    0 14px 26px rgba(0, 0, 0, 0.6);
+  outline: 2px solid var(--moss);
+}
+
+.tombstone:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Faint engraved divider under the symbol, like chiseled lettering. */
+.tombstone::after {
+  content: "";
+  display: block;
+  order: 3;
+  height: 1px;
+  margin: 0.2rem 0 0.1rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(233, 230, 220, 0.35) 20%,
+    rgba(233, 230, 220, 0.35) 80%,
+    transparent
+  );
+}
+
+.tombstone-symbol {
+  order: 1;
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-align: center;
+  text-shadow: 0 1px 0 #1c232b, 0 0 10px rgba(0, 0, 0, 0.5); /* engraving */
+  overflow-wrap: anywhere;
+}
+
+.tombstone-name {
+  order: 2;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.tombstone-rip {
+  order: 4;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.tombstone-price-row {
+  order: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tombstone-price {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--moss);
+}
+
+.tombstone-drop {
+  order: 6;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--blood);
+  text-align: center;
+}
+
+/* --- dataSource badges: color AND text differ ---------------------------- */
+
+.tombstone-badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* LIVE: luminous moss green — dark text on bright green (≈10:1). */
+.tombstone-badge-live {
+  color: #07230f;
+  background: #7fd8a0;
+  border: 1px solid #a9ecbf;
+  box-shadow: 0 0 8px rgba(127, 216, 160, 0.5);
+}
+
+/* SNAPSHOT: slate gray — dark text on pale gray (≈9:1). Different hue,
+   different word: distinguishable without color vision. */
+.tombstone-badge-snapshot {
+  color: #14181f;
+  background: #a9b3c2;
+  border: 1px solid #cdd4de;
+}
+
+/* --- Cause badge ---------------------------------------------------------- */
+
+.tombstone-cause {
+  order: 7;
+  align-self: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #1a1015;
+  background: #d9c98f; /* aged parchment */
+  border: 1px solid #e8dcac;
+  border-radius: 4px;
+  padding: 0.15rem 0.55rem;
+  text-align: center;
+}
+
+.tombstone-cause[data-cause="rug"] {
+  background: #e89f9f; /* danger rose, dark text ≈7:1 */
+  border-color: #f2c3c3;
+}
+
+.tombstone-cause[data-cause="-99"] {
+  background: #c9a7e8; /* bruise violet */
+  border-color: #dcc8ee;
+}
+
+.tombstone-cause[data-cause="liquidity-drained"] {
+  background: #9fc4d9; /* drained blue */
+  border-color: #c3dcea;
+}
+
+.tombstone-cause[data-cause="abandoned"] {
+  background: #b8bfc7; /* dust gray */
+  border-color: #d5dae0;
+}
+
+/* --- Detail panel (text legibility) --------------------------------------- */
+
+.detail-panel {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 50;
+}
+
+.detail-panel.is-open {
+  display: block;
+}
+
+.detail-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 9, 0.72);
+}
+
+.detail-content {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(440px, 92vw);
+  overflow-y: auto;
+  background: #131a23;
+  border-left: 3px solid #2a3542;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.7);
+  padding: 1.25rem 1.25rem 2rem;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.detail-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid #3a4655;
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+  cursor: pointer;
+}
+
+.detail-close:hover {
+  color: #fff;
+  border-color: var(--moss);
+}
+
+.detail-header {
+  padding-right: 2.5rem;
+}
+
+.detail-symbol {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  color: var(--ink);
+}
+
+.detail-name {
+  color: var(--ink-soft);
+  margin-bottom: 0.5rem;
+}
+
+.detail-session-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #231a06;
+  background: #e8d48f;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+.detail-fields .detail-row {
+  display: flex;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #232c37;
+}
+
+.detail-label {
+  flex: 0 0 40%;
+  color: var(--ink-dim);
+  font-size: 0.82rem;
+}
+
+.detail-value {
+  flex: 1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.detail-link {
+  color: var(--moss);
+}
+
+.detail-link:hover {
+  color: #c9f2d4;
+}
+
+/* --- Footer ---------------------------------------------------------------- */
+
+.site-footer {
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 0.85rem;
+  padding: 2rem 1rem 2.5rem;
+  border-top: 1px solid #202832;
+  margin-top: 2rem;
+}
+
+/* --- Reduced motion: no hover-lift transition either ----------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tombstone {
+    transition: none;
+  }
+
+  .tombstone:hover,
+  .tombstone:focus-visible {
+    transform: none;
+  }
+}
