@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Graveyard</title>
+  <meta name="description" content="A read-only graveyard of dead memecoins — verified by contract address, not vibes." />
+  <link rel="stylesheet" href="src/css/graveyard.css" />
+</head>
+<body>
+  <!-- 1. Header -->
+  <header class="site-header">
+    <div class="header-art" aria-hidden="true">
+      <!-- Fog/moon SVG. Styling (T10) layers fog + drift animation on top. -->
+      <svg class="moon" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true">
+        <circle cx="50" cy="50" r="42" fill="currentColor" opacity="0.85" />
+        <circle cx="64" cy="42" r="34" fill="#0b0f14" opacity="0.9" />
+      </svg>
+    </div>
+    <h1>Crypto Graveyard</h1>
+    <p class="tagline">Verified by contract address, not vibes.</p>
+  </header>
+
+  <!-- 2. Stats bar -->
+  <section class="stats-bar" aria-label="Graveyard statistics">
+    <div class="stat" id="stat-total-buried">
+      <span class="stat-label">Total buried</span>
+      <span class="stat-value" data-stat="totalBuried">—</span>
+    </div>
+    <div class="stat" id="stat-mcap-lost">
+      <span class="stat-label">Total market cap lost</span>
+      <span class="stat-value" data-stat="totalMarketCapLost">—</span>
+    </div>
+    <div class="stat" id="stat-recent-rip">
+      <span class="stat-label">Most recent RIP</span>
+      <span class="stat-value" data-stat="mostRecentRip">—</span>
+    </div>
+    <div class="stat" id="stat-biggest-drop">
+      <span class="stat-label">Biggest death drop</span>
+      <span class="stat-value" data-stat="biggestDeathDrop">—</span>
+    </div>
+  </section>
+
+  <!-- 3. Controls bar -->
+  <section class="controls-bar" aria-label="Graveyard controls">
+    <label class="control">
+      <span class="control-label">Chain</span>
+      <select id="filter-chain" data-control="chain">
+        <option value="all">All</option>
+        <option value="solana">Solana</option>
+        <option value="base">Base</option>
+      </select>
+    </label>
+
+    <label class="control">
+      <span class="control-label">Cause</span>
+      <select id="filter-cause" data-control="cause">
+        <option value="all">All</option>
+        <option value="rug">Rug</option>
+        <option value="abandoned">Abandoned</option>
+        <option value="-99">-99%</option>
+        <option value="liquidity-drained">Liquidity drained</option>
+      </select>
+    </label>
+
+    <label class="control">
+      <span class="control-label">Sort</span>
+      <select id="sort" data-control="sort">
+        <option value="rip-newest">RIP date newest</option>
+        <option value="rip-oldest">RIP date oldest</option>
+        <option value="drop-biggest">Death drop biggest</option>
+      </select>
+    </label>
+
+    <label class="control control-search">
+      <span class="control-label">Search</span>
+      <input id="search" type="search" placeholder="Name, symbol, or contract"
+             autocomplete="off" data-control="search" />
+    </label>
+
+    <form class="control control-bury" id="bury-form">
+      <span class="control-label">Bury a token</span>
+      <input id="bury-address" type="text" placeholder="Contract address"
+             autocomplete="off" data-control="bury-address" />
+      <button id="bury-button" type="submit">Bury</button>
+      <p id="bury-status" class="bury-status" role="status"></p>
+    </form>
+  </section>
+
+  <!-- 4. Graveyard scene (main view) -->
+  <main class="graveyard" aria-label="Graveyard">
+    <div class="graveyard-grid" id="graveyard-grid" data-container="graveyard">
+      <!-- Tombstone cards injected here by render.js (T5). -->
+    </div>
+  </main>
+
+  <!-- 5. Footer — aggregate base-rate copy (research §'Base rates'); unstyled for now (T10) -->
+  <footer class="site-footer">
+    <p>~97% of memecoins have died or lost most trading volume — Binance Research, 2026</p>
+  </footer>
+
+  <!-- 6. Detail panel (modal slide-over) -->
+  <aside class="detail-panel" id="detail-panel" data-container="detail"
+         role="dialog" aria-modal="true" aria-hidden="true" aria-label="Token death record">
+    <div class="detail-backdrop" data-detail="backdrop"></div>
+    <div class="detail-content" id="detail-content">
+      <button class="detail-close" id="detail-close" data-detail="close"
+              aria-label="Close detail">&times;</button>
+      <!-- Full death record injected here by detail.js (T6). -->
+    </div>
+  </aside>
+
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

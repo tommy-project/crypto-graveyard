@@ -1,0 +1,13 @@
+{
+  "name": "crypto-graveyard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crypto Graveyard — a graveyard of dead tokens. Static site, no build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0"
+  }
+}
