@@ -1,1 +1,287 @@
-{}
+[
+  {
+    "id": "meme-6suv",
+    "name": "MEME",
+    "symbol": "$MEME",
+    "chain": "solana",
+    "contract": "6sUvtyz34bswAztkwcabQQu5cuCSFpz9BQyBaUakpump",
+    "cause": "rug",
+    "ripDate": "2026-11-10",
+    "epitaph": "Devs do be dumping.",
+    "sourceUrl": "https://rugpullradar.online/rug/solana/6sUvtyz34bswAztkwcabQQu5cuCSFpz9BQyBaUakpump",
+    "snapshot": {
+      "priceUsd": 0,
+      "liquidityUsd": 0,
+      "marketCapUsd": 0,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": 100
+  },
+  {
+    "id": "fiona-2z33",
+    "name": "FIONA",
+    "symbol": "$FIONA",
+    "chain": "solana",
+    "contract": "2z332BiR5RTmwJoLCH4YLAZCCg8ddtJAkCnBF6DXzwpB",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "Shrek called. Liquidity's in the swamp.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00001899,
+      "liquidityUsd": 3.13,
+      "marketCapUsd": 18994,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "pupuducity-5quc",
+    "name": "PUPUDUCITY",
+    "symbol": "$PUPUDUCITY",
+    "chain": "solana",
+    "contract": "5quChSjtH3wMKDuhgbB5hLR9ohxGxmuCvV8g9zGBjr7y",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "All bark, no city.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00002091,
+      "liquidityUsd": 47,
+      "marketCapUsd": 20914,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "rugged-awbj",
+    "name": "RUGGED",
+    "symbol": "$RUGGED",
+    "chain": "solana",
+    "contract": "AWBJauDK8KMsCkk8kq6Rb8vt9WxYcpybRbyMxNPrFXFC",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "Lived up to its name.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.000009693,
+      "liquidityUsd": 0.5,
+      "marketCapUsd": 9693,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "ci-6kfz",
+    "name": "CI",
+    "symbol": "$CI",
+    "chain": "solana",
+    "contract": "6KfzMcwguQQTSZxRGjNqXRe4XDN8H8DYKBTb3m6TAcdg",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "Confidence interval: zero.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00001498,
+      "liquidityUsd": 6.61,
+      "marketCapUsd": 14981,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "rugpull-f6nn",
+    "name": "RUGPULL",
+    "symbol": "$RUGPULL",
+    "chain": "solana",
+    "contract": "F6nNvetVKozXh643Lu35R9abxNRDhTQoPDFVfBu5Xw7i",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "Wore the warning on its sleeve.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00004348,
+      "liquidityUsd": 73.82,
+      "marketCapUsd": 43482,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "wasted-4xrz",
+    "name": "WASTED",
+    "symbol": "$WASTED",
+    "chain": "solana",
+    "contract": "4xrzgoWFhQG3dFmbQTLn3mERDxpKUgUTkEbAoDVbU1R6",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "The name was the warning.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00001014,
+      "liquidityUsd": 1.93,
+      "marketCapUsd": 10145,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "gigagta6-62m5",
+    "name": "GIGAGTA6",
+    "symbol": "$GIGAGTA6",
+    "chain": "solana",
+    "contract": "62m53wENiTtLd7wqr1RUWeSb8Qs6i9Zx79jR4bxzpump",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "Giga ambitions, nano liquidity.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00000148,
+      "liquidityUsd": 1604.67,
+      "marketCapUsd": 1480,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "pipi-wytt",
+    "name": "PIPI",
+    "symbol": "$PIPI",
+    "chain": "solana",
+    "contract": "wytT2qTR9eVvFGbajR9vTLpX79G56GbqCt7HwpaGEfK",
+    "cause": "liquidity-drained",
+    "ripDate": "2026-11-20",
+    "epitaph": "Worth four-trillionths of a prayer.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.000000004438,
+      "liquidityUsd": 0,
+      "marketCapUsd": 4,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "abtc-eb4t",
+    "name": "ABTC",
+    "symbol": "$ABTC",
+    "chain": "solana",
+    "contract": "EB4tc7hQygxMcxjB2bUXD1k7J4LBgbpNwiBxxkAkykLQ",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "Bitcoin in name only.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00002065,
+      "liquidityUsd": 1.21,
+      "marketCapUsd": 20652,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "christmas-dgyu",
+    "name": "Christmas",
+    "symbol": "$Christmas",
+    "chain": "solana",
+    "contract": "DGYufkLohbaEPfCLRBPtoQCCPPg4pGK8VytzkpGSEnNJ",
+    "cause": "liquidity-drained",
+    "ripDate": "2026-11-20",
+    "epitaph": "Grinched before the gifts were given.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00006797,
+      "liquidityUsd": 0,
+      "marketCapUsd": 67978,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "pupuducity-58s2",
+    "name": "pupuducity",
+    "symbol": "$pupuducity",
+    "chain": "solana",
+    "contract": "58S2mcV3kQSBxg9V2KCcbFMzcagaT4SNNz1XwEXuHiqT",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "Same name, same grave.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00001636,
+      "liquidityUsd": 1.82,
+      "marketCapUsd": 16367,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "mihao-6e3q",
+    "name": "mihao",
+    "symbol": "$mihao",
+    "chain": "solana",
+    "contract": "6E3qff613R4x1ojCrjQaXdHAzSxXC5zC2Y1nw3fmQGWj",
+    "cause": "liquidity-drained",
+    "ripDate": "2026-11-20",
+    "epitaph": "Said hello, then goodbye.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.000000004562,
+      "liquidityUsd": 0,
+      "marketCapUsd": 5,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "ci-2g1p",
+    "name": "CI",
+    "symbol": "$CI",
+    "chain": "solana",
+    "contract": "2G1PtEfxddvHoNgouVsrBvfnNPB27irneNoRSvBvBGSR",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "Another CI, another corpse.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00002313,
+      "liquidityUsd": 5.21,
+      "marketCapUsd": 23139,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  },
+  {
+    "id": "vgna-eskd",
+    "name": "VGNA",
+    "symbol": "$VGNA",
+    "chain": "solana",
+    "contract": "EskDUX3XC1xAUYnts6MYWDhFGni7y1rCcEboB2hoU3xo",
+    "cause": "rug",
+    "ripDate": "2026-11-20",
+    "epitaph": "Very Gone, No Assets.",
+    "sourceUrl": "https://rugpullradar.online",
+    "snapshot": {
+      "priceUsd": 0.00002841,
+      "liquidityUsd": 5.37,
+      "marketCapUsd": 28410,
+      "checkedAt": "2026-11-20"
+    },
+    "athPriceUsd": null,
+    "deathDropPct": null
+  }
+]
